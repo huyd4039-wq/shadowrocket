@@ -1,0 +1,38 @@
+#!name=CapCut Pro + Ads Block (iOS 15+)
+#!desc=Mở khóa CapCut Pro, chặn quảng cáo hệ thống & tối ưu tốc độ.
+#!author=ChatGPT
+#!homepage=https://example.com
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bytedance.png
+
+[General]
+skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 127.0.0.1/32, localhost
+dns-server = system
+udp-relay = true
+bypass-system = true
+
+[Rule]
+# Chặn quảng cáo phổ biến
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,ads.youtube.com,REJECT
+DOMAIN-SUFFIX,adservice.google.com,REJECT
+DOMAIN-SUFFIX,tiktokv.com,REJECT
+DOMAIN-KEYWORD,adservice,REJECT
+DOMAIN-KEYWORD,tracking,REJECT
+
+# CapCut Pro API
+DOMAIN-SUFFIX,capcutapi.com,DIRECT
+DOMAIN-SUFFIX,bytedanceapi.com,DIRECT
+DOMAIN-SUFFIX,byteoversea.com,DIRECT
+
+# Quốc tế mặc định
+FINAL,PROXY
+
+[URL Rewrite]
+^https?:\/\/.*capcutapi\.com\/.+\/user\/.* url script-response-body capcutpro.js
+
+[Script]
+capcutpro.js = type=http-response,pattern=^https?:\/\/.*capcutapi\.com\/.+\/user\/.*,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/NobyDa/Script/master/CapCut/CapCutPro.js
+
+[MITM]
+hostname = *.capcutapi.com, *.bytedanceapi.com, *.byteoversea.com
